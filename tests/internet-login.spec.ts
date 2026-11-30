@@ -12,8 +12,8 @@ test.describe("The Internet login", () => {
   // Test 1: Valid login
   test("valid user can log in", async ({ page }) => {
 
-    await page.getByRole("textbox", { name: "Username" }).fill("tomsmith");
-    await page.getByRole("textbox", { name: "Password" }).fill("SuperSecretPassword!");
+    await page.getByLabel("Username").fill("tomsmith");
+    await page.getByLabel("Password").fill("SuperSecretPassword!");
 
     await page.getByRole("button", { name: "Login" }).click();
 
