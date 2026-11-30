@@ -5,8 +5,6 @@ import { test, expect } from "@playwright/test";
 // ==========================================
 
 test.describe("Sauce Demo login locators", () => {
-  test.use({ baseURL: "https://www.saucedemo.com" });
-
   test("login button found by role", async ({ page }) => {
     await page.goto("/");
 
@@ -55,8 +53,6 @@ test.describe("The Internet login locators", () => {
 // ==========================================
 
 test.describe("Sauce Demo inventory locators", () => {
-  test.use({ baseURL: "https://www.saucedemo.com" });
-
   test.beforeEach(async ({ page }) => {
     await page.goto("/");
 
@@ -76,13 +72,9 @@ test.describe("Sauce Demo inventory locators", () => {
   test("cart link found by test id", async ({ page }) => {
     await expect(page.getByTestId("shopping-cart-link")).toBeVisible();
   });
-  test("logout link found by role", async ({ page }) => {
+  // Logout is an <a> tag, but it has role="button", so its role is "button", not "link".
+  test("logout button found by role", async ({ page }) => {
     await page.getByRole("button", { name: "Open Menu" }).click();
-
-    await page.waitForTimeout(1000);
-
-    await expect(
-      page.getByTestId('logout-sidebar-link')
-    ).toBeVisible();
+    await expect(page.getByRole("button", { name: "Logout" })).toBeVisible();
   });
 });

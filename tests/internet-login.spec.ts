@@ -26,8 +26,8 @@ test.describe("The Internet login", () => {
   // Test 2: Invalid password
   test("wrong password shows an error", async ({ page }) => {
 
-    await page.getByRole("textbox", { name: "Username" }).fill("tomsmith");
-    await page.getByRole("textbox", { name: "Password" }).fill("superSecretPassword!"); // Lowercase s is intentional
+    await  page.getByLabel("Username").fill("tomsmith");
+    await page.getByLabel("Password").fill("superSecretPassword!"); // Lowercase s is intentional
 
     await page.getByRole("button", { name: "Login" }).click();
 
@@ -39,8 +39,8 @@ test.describe("The Internet login", () => {
   // Test 3: Invalid username
   test("wrong username shows an error", async ({ page }) => {
 
-    await page.getByRole("textbox", { name: "Username" }).fill("tomss");
-    await page.getByRole("textbox", { name: "Password" }).fill("SuperSecretPassword!");
+    await  page.getByLabel("Username").fill("tomss");
+    await page.getByLabel("Password").fill("SuperSecretPassword!");
 
     await page.getByRole("button", { name: "Login" }).click();
 
