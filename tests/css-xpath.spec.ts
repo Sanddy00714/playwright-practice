@@ -33,20 +33,21 @@ test.describe("The Internet - CSS and XPath", () => {
   test("2. Bach's email is shown in his row", async ({ page }) => {
     await page.goto("/tables");
 
-    // Find Bach's row using its cell content
-    const bachRow = page.getByRole("row").filter({
+    // First anchor on Example 1 table
+    const table = page.locator("#table1");
+
+    // Find Bach's row
+    const bachRow = table.getByRole("row").filter({
       has: page.getByRole("cell", {
         name: "Bach",
         exact: true,
       }),
     });
 
-    // Find the email cell in Bach's row
-    const email = bachRow.getByRole("cell").filter({
-      hasText: "fbach@yahoo.com",
-    });
-
-    await expect(email).toHaveText("fbach@yahoo.com");
+    // Check the Email column (index 2)
+    await expect(bachRow.getByRole("cell").nth(2)).toHaveText(
+      "fbach@yahoo.com",
+    );
   });
 
   // I prefer filter() because it identifies the row by its content,
