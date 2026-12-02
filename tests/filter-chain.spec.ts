@@ -1,6 +1,5 @@
 
-import { test, expect, Page, Locator } from '@playwright/test';
-
+import { test, expect, type Page, type Locator } from '@playwright/test';
 // Find a product card by its name
 function productCard(page: Page, name: string): Locator {
   return page.getByTestId('inventory-item').filter({

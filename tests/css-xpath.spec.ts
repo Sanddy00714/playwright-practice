@@ -29,16 +29,28 @@ test.describe("The Internet - CSS and XPath", () => {
   });
 
   // Test 2: Bach's email is shown in his row
+
   test("2. Bach's email is shown in his row", async ({ page }) => {
     await page.goto("/tables");
 
-    // Robust XPath: find Bach, then move 2 columns right to Email
-    const email = page.locator(
-      "xpath=//table[@id='table1']//td[text()='Bach']/following-sibling::td[2]",
-    );
+    // Find Bach's row using its cell content
+    const bachRow = page.getByRole("row").filter({
+      has: page.getByRole("cell", {
+        name: "Bach",
+        exact: true,
+      }),
+    });
+
+    // Find the email cell in Bach's row
+    const email = bachRow.getByRole("cell").filter({
+      hasText: "fbach@yahoo.com",
+    });
 
     await expect(email).toHaveText("fbach@yahoo.com");
   });
+
+  // I prefer filter() because it identifies the row by its content,
+  // making the test easier to maintain when table positions change.
 
   // Test 3: Doe's amount due is $100.00
   test("3. Doe's amount due is $100.00", async ({ page }) => {
