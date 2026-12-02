@@ -101,7 +101,7 @@ test.describe("The Internet - CSS and XPath", () => {
 
 test.describe("Sauce Demo", () => {
   test("6. About link points to the Sauce Labs website", async ({ page }) => {
-    await page.goto("https://www.saucedemo.com/");
+    await page.goto("/");
 
     // Log in using stable data-test attributes
     await page.locator('[data-test="username"]').fill("standard_user");
