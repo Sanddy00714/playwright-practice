@@ -12,7 +12,7 @@ test.describe("Auto-waiting", () => {
 
     await expect(page.getByText("Hello World!")).toBeVisible({
       timeout: 10000,
-    }); // added timeout to avoid flaky test
+    }); // loading takes ~5s, same as the default expect timeout  
   });
 
   test("2. new element is rendered after loading", async ({ page }) => {
@@ -23,7 +23,7 @@ test.describe("Auto-waiting", () => {
 
     await expect(page.getByText("Hello World!")).toBeVisible({
       timeout: 10000,
-    }); // added timeout to avoid flaky test
+    }); // loading takes ~5s, same as the default expect timeout  
   });
 
   test("3. input becomes enabled", async ({ page }) => {
