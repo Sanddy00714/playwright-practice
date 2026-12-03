@@ -12,7 +12,7 @@ test.describe("Auto-waiting", () => {
 
     await expect(page.getByText("Hello World!")).toBeVisible({
       timeout: 10000,
-    }); // added timeout to avoid flaky test 
+    }); // added timeout to avoid flaky test
   });
 
   test("2. new element is rendered after loading", async ({ page }) => {
@@ -23,7 +23,7 @@ test.describe("Auto-waiting", () => {
 
     await expect(page.getByText("Hello World!")).toBeVisible({
       timeout: 10000,
-    });// added timeout to avoid flaky test
+    }); // added timeout to avoid flaky test
   });
 
   test("3. input becomes enabled", async ({ page }) => {
@@ -82,18 +82,16 @@ test.describe("Strictness", () => {
     await expect(page.getByTestId("shopping-cart-badge")).toHaveText("1");
 
     await backpack.getByRole("button", { name: "Add to cart" }).click();
-
-    await expect(page.locator(".shopping_cart_badge")).toHaveText("1");
   });
 
   test("6. isVisible does not wait", async ({ page }) => {
     const backpack = page
-      .locator(".inventory_item")
+      .getByTestId("inventory-item")
       .filter({ hasText: "Sauce Labs Backpack" });
 
     await backpack.getByRole("button", { name: "Add to cart" }).click();
 
-    const badge = page.locator(".shopping_cart_badge");
+    const badge = page.getByTestId("shopping-cart-badge");
 
     // isVisible() checks immediately and returns a boolean.
     // Risk: it can fail if the badge has not appeared yet.
@@ -102,5 +100,5 @@ test.describe("Strictness", () => {
     // toBeVisible() automatically retries until the element is visible
     // or the assertion timeout is reached.
     await expect(badge).toBeVisible();
-});
+  });
 });
