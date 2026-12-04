@@ -12,7 +12,7 @@ test.describe("Auto-waiting", () => {
 
     await expect(page.getByText("Hello World!")).toBeVisible({
       timeout: 10000,
-    }); // loading takes ~5s, same as the default expect timeout  
+    }); // loading takes ~5s, same as the default expect timeout
   });
 
   test("2. new element is rendered after loading", async ({ page }) => {
@@ -23,7 +23,7 @@ test.describe("Auto-waiting", () => {
 
     await expect(page.getByText("Hello World!")).toBeVisible({
       timeout: 10000,
-    }); // loading takes ~5s, same as the default expect timeout  
+    }); // loading takes ~5s, same as the default expect timeout
   });
 
   test("3. input becomes enabled", async ({ page }) => {
@@ -79,9 +79,9 @@ test.describe("Strictness", () => {
     const backpack = page
       .getByTestId("inventory-item")
       .filter({ hasText: "Sauce Labs Backpack" });
-    await expect(page.getByTestId("shopping-cart-badge")).toHaveText("1");
-
     await backpack.getByRole("button", { name: "Add to cart" }).click();
+
+    await expect(page.getByTestId("shopping-cart-badge")).toHaveText("1");
   });
 
   test("6. isVisible does not wait", async ({ page }) => {
