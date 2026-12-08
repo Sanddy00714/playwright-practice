@@ -9,7 +9,7 @@ test("1. checkboxes: check and uncheck", async ({ page }) => {
   const box2 = page.getByRole("checkbox").nth(1); // starts checked
 
   await box1.check();
-  await expect(box1).toBeChecked();
+  await expect(box1).toBeChecked();// no labels on these checkboxes, so nth() is the only option.
 
   await box2.uncheck();
   await expect(box2).not.toBeChecked();
@@ -20,19 +20,20 @@ test("2. dropdown: select options", async ({ page }) => {
 
   const dropdown = page.getByRole("combobox");
 
-  await dropdown.selectOption("1");
+  await dropdown.selectOption({label: "Option 1"});
   await expect(dropdown).toHaveValue("1");
 
-  await dropdown.selectOption("2");
+  await dropdown.selectOption({label: "Option 2"});
   await expect(dropdown).toHaveValue("2");
 });
 
-test("3. inpput fields: type and clear", async ({ page }) => {
+test("3. input fields: type and clear", async ({ page }) => {
   await page.goto("/inputs");
 
   const inputField = page.getByRole("spinbutton");
 
   await inputField.fill("42");
+    await expect(inputField).toHaveValue("42");
 
   await inputField.press("ArrowUp");
   await expect(inputField).toHaveValue("43");
