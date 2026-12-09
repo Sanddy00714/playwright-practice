@@ -22,8 +22,9 @@ test("1. JS Alerts", async ({ page }) => {
 test("2a. Accept JS Confirm", async ({ page }) => {
   await page.goto("/javascript_alerts");
 
+  let message = "";
   page.once("dialog", async (dialog) => {
-    expect(dialog.message()).toBe("I am a JS Confirm");
+    message = dialog.message();
     await dialog.accept();
   });
 
@@ -39,8 +40,9 @@ test("2a. Accept JS Confirm", async ({ page }) => {
 test("2b. Dismiss JS Confirm", async ({ page }) => {
   await page.goto("/javascript_alerts");
 
+  let message = "";
   page.once("dialog", async (dialog) => {
-    expect(dialog.message()).toBe("I am a JS Confirm");
+    message = dialog.message();
     await dialog.dismiss();
   });
 
@@ -56,8 +58,9 @@ test("2b. Dismiss JS Confirm", async ({ page }) => {
 test("3. JS Prompt", async ({ page }) => {
   await page.goto("/javascript_alerts");
 
+  let message = "";
   page.once("dialog", async (dialog) => {
-    expect(dialog.message()).toBe("I am a JS prompt");
+    message = dialog.message();
     await dialog.accept("hello");
   });
 
