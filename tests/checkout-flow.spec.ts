@@ -4,7 +4,7 @@ function productCard(page: Page, name: string): Locator {
   return page.getByTestId("inventory-item").filter({ hasText: name });
 }
 
-test("user can buy two products", async ({ page }) => {
+test("user can buy two products", {tag: '@smoke'}, async ({ page }) => {
   await test.step("Login", async () => {
     await page.goto("/");
 

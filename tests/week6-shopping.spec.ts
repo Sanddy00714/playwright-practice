@@ -8,7 +8,7 @@ function productCard(page: Page, name: string): Locator {
   });
 }
 
-test('user can complete a shopping order', async ({ page }) => {
+test('user can complete a shopping order',{tag: '@smoke'}, async ({ page }) => {
 
   // Step 1: Login
   await test.step('1. Login to the application', async () => {

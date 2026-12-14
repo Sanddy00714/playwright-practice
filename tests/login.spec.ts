@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test("standard user can log in", async ({ page }) => {
+test("standard user can log in", {tag: '@smoke'},async ({ page }) => {
   await page.goto("/");
   await page.locator('[data-test="username"]').fill("standard_user");
   await page.locator('[data-test="password"]').fill("secret_sauce");
