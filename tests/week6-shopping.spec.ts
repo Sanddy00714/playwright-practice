@@ -11,7 +11,7 @@ function productCard(page: Page, name: string): Locator {
 test('user can complete a shopping order', async ({ page }) => {
 
   // Step 1: Login
-  await test.step('1. Login', async () => {
+  await test.step('1. Login to the application', async () => {
     await page.goto('/');
 
     await page.getByPlaceholder('Username').fill('standard_user');
@@ -23,7 +23,7 @@ test('user can complete a shopping order', async ({ page }) => {
   });
 
   // Step 2: Sort products
-  await test.step('2. Sort products', async () => {
+  await test.step('2. Sort products ', async () => {
     const sortDropdown = page.getByRole('combobox');
 
     await sortDropdown.selectOption({ label: 'Price (low to high)' });
@@ -86,7 +86,7 @@ test('user can complete a shopping order', async ({ page }) => {
 
     await page.getByRole('button', { name: 'Continue' }).click();
 
-    await expect(page).toHaveURL(/checkout-step-two.html/);
+    await expect(page).toHaveURL(/checkout-step-two\.html/);
   });
 
   // Step 7: Verify totals using soft assertions
