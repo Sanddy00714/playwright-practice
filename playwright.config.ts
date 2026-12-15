@@ -61,9 +61,8 @@ export default defineConfig({
       dependencies: ["setup"],
     },
 
-    { name: "setup", testMatch: /.*\.setup\.ts/ }, // ← new: runs only *.setup.ts files
+    { name: "setup", testMatch: /.*\.setup\.ts/ },
 
-    // same dependencies line for firefox and webkit
 
     /* Test against mobile viewports. */
     // {
