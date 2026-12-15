@@ -58,6 +58,7 @@ export default defineConfig({
     {
       name: "webkit",
       use: { ...devices["Desktop Safari"] },
+      dependencies: ["setup"],
     },
 
     { name: "setup", testMatch: /.*\.setup\.ts/ }, // ← new: runs only *.setup.ts files
