@@ -46,6 +46,7 @@ export default defineConfig({
     {
       name: "chromium",
       use: { ...devices["Desktop Chrome"] },
+      dependencies: ["setup"], // ← new: run setup first
     },
 
     {
@@ -57,6 +58,10 @@ export default defineConfig({
       name: "webkit",
       use: { ...devices["Desktop Safari"] },
     },
+
+    { name: "setup", testMatch: /.*\.setup\.ts/ }, // ← new: runs only *.setup.ts files
+
+    // same dependencies line for firefox and webkit
 
     /* Test against mobile viewports. */
     // {
