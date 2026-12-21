@@ -8,6 +8,7 @@ export class InventoryPage {
   readonly cartBadge: Locator;
   readonly cartLink: Locator;
   readonly sortDropdown: Locator;
+  readonly itemNames: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -16,6 +17,7 @@ export class InventoryPage {
     this.cartBadge = page.getByTestId('shopping-cart-badge');
     this.cartLink = page.getByTestId('shopping-cart-link');
     this.sortDropdown = page.getByRole('combobox');
+    this.itemNames = page.getByTestId('inventory-item-name');
   }
 
   productCard(name: string): Locator {

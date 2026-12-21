@@ -16,24 +16,34 @@ test('complete shopping and checkout flow', async ({
   await test.step('2. Sort products by price', async () => {
     await inventoryPage.sortBy('Price (low to high)');
 
-    await expect(inventoryPage.items.first())
-      .toContainText('Sauce Labs Onesie');
+    await expect(inventoryPage.itemNames.first())
+      .toHaveText('Sauce Labs Onesie');
   });
 
-  await test.step('3. Add Onesie to cart', async () => {
+  await test.step('3. Add two products to cart', async () => {
     await inventoryPage.addToCart('Sauce Labs Onesie');
+    await inventoryPage.addToCart('Sauce Labs Bike Light');
 
-    await expect(inventoryPage.cartBadge).toHaveText('1');
+    await expect(inventoryPage.cartBadge).toHaveText('2');
   });
 
-  await test.step('4. Verify cart contents', async () => {
+  await test.step('4. Remove Bike Light from cart', async () => {
     await inventoryPage.cartLink.click();
 
-    await expect(cartPage.items).toHaveCount(1);
-    await expect(cartPage.items.first())
-      .toContainText('Sauce Labs Onesie');
+    await expect(cartPage.items).toHaveCount(2);
 
-    await expect(cartPage.checkoutButton).toBeVisible();
+    await cartPage.remove('Sauce Labs Bike Light');
+
+    await expect(cartPage.items).toHaveCount(1);
+    await expect(cartPage.itemNames)
+      .toHaveText(['Sauce Labs Onesie']);
+
+    await expect(
+      cartPage.items.filter({ hasText: 'Sauce Labs Bike Light' })
+    ).toHaveCount(0);
+
+    await expect(inventoryPage.cartBadge).toHaveText('1');
+
     await cartPage.checkoutButton.click();
   });
 
@@ -52,14 +62,14 @@ test('complete shopping and checkout flow', async ({
   });
 
   await test.step('7. Verify totals and complete order', async () => {
-    expect.soft(await checkoutPage.itemTotal.textContent())
-      .toContain('$7.99');
+    await expect.soft(checkoutPage.itemTotal)
+      .toHaveText('Item total: $7.99');
 
-    expect.soft(await checkoutPage.tax.textContent())
-      .toContain('$0.64');
+    await expect.soft(checkoutPage.tax)
+      .toHaveText('Tax: $0.64');
 
-    expect.soft(await checkoutPage.total.textContent())
-      .toContain('$8.63');
+    await expect.soft(checkoutPage.total)
+      .toHaveText('Total: $8.63');
 
     await checkoutPage.finishButton.click();
 
