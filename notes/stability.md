@@ -108,3 +108,57 @@ The Playwright test suite demonstrates consistent behavior across Chromium, Fire
 ## 11 Dec 2026: Week 6 interaction, frame, iframe, dropdown and all.ts 
 - Command: 5 files, --project=chromium --repeat-each=10 (headless)
 - Result: 260 passed
+
+## 21 Dec 2026: Week 7 Day 5 – Page Object Model Stability Test
+
+### Command
+
+```powershell
+npx playwright test tests/pom-login.spec.ts tests/pom-shopping.spec.ts --project=chromium --repeat-each=10
+```
+
+### Configuration
+
+- Browser: Chromium
+- Test files: 2
+- Original tests: 5 (4 login + 1 shopping)
+- Repetitions: 10
+- Expected repeated test runs: 50
+- Additional setup execution: 1
+- Actual executions: 51
+- Mode: Headless
+
+### Results
+
+| Metric | Result |
+|---|---:|
+| Passed | 51 |
+| Failed | 0 |
+| Total | 51 |
+| Duration | 50.7 seconds |
+| Success rate | 100% |
+
+**Status: PASS**
+
+### Coverage
+
+- LoginPage: Valid login, locked-out user and incorrect password scenarios.
+- InventoryPage: Product sorting and adding products to cart.
+- CartPage: Cart item verification.
+- CheckoutPage: Empty form validation, customer information, order totals and order completion.
+- Fixtures: All four page objects delivered through reusable custom fixtures.
+
+### Final Stability Summary
+
+| Metric | Result |
+|---|---:|
+| Expected repeated executions | 50 |
+| Additional setup execution | 1 |
+| Actual passed | 51 |
+| Actual failed | 0 |
+| Total executions | 51 |
+| Success rate | 100% |
+
+**FINAL STATUS: PASS**
+
+All 51 test executions passed successfully during the Chromium stability run.
