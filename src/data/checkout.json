@@ -1,0 +1,11 @@
+{
+  "customer": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "postalCode": "44600"
+  },
+  "errors": {
+    "firstNameRequired": "Error: First Name is required",
+    "postalCodeRequired": "Error: Postal Code is required"
+  }
+}
