@@ -5,7 +5,7 @@ test.describe("Login", () => {
     await loginPage.goto();
   });
 
-  test("valid user can login @smoke", async ({ loginPage }) => {
+  test("valid user can login", { tag: "@smoke" }, async ({ loginPage }) => {
     await loginPage.login("standard_user", "secret_sauce");
 
     await expect(loginPage.page).toHaveURL(/inventory\.html/);

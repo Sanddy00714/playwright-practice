@@ -24,7 +24,7 @@ test.describe('Inventory', () => {
       .toHaveText('Sauce Labs Onesie');
   });
 
-  test('adding a product updates cart badge @smoke', async ({ inventoryPage }) => {
+  test('adding a product updates cart badge',{tag: '@smoke'}, async ({ inventoryPage }) => {
     await inventoryPage.addProductToCart('Sauce Labs Backpack');
 
     await expect(inventoryPage.header.cartBadge).toHaveText('1');
