@@ -7,14 +7,10 @@ test.use({
 });
 
 test.describe("Checkout", () => {
-  const onesie = products.find(
-    (p) => p.name === "Sauce Labs Onesie"
-  )!;
-
   test.beforeEach(async ({ inventoryPage, cartPage }) => {
     await inventoryPage.goto();
 
-    await inventoryPage.addProductToCart(onesie.name);
+    await inventoryPage.addProductToCart(products.onesie.name);
 
     await inventoryPage.header.openCart();
 
@@ -47,25 +43,21 @@ test.describe("Checkout", () => {
     "full checkout completes",
     { tag: "@smoke" },
     async ({ checkoutPage }) => {
-      // Fill customer information
       await checkoutPage.fillInfo(
         checkout.customer.firstName,
         checkout.customer.lastName,
         checkout.customer.postalCode
       );
 
-      // Continue to checkout overview
       await checkoutPage.continue();
 
-      // Verify navigation to overview page
       await expect(checkoutPage.page).toHaveURL(
         /checkout-step-two\.html/
       );
 
-      // Verify Finish button is available
       await expect(checkoutPage.finishButton).toBeVisible();
 
-      // Soft assertions for checkout totals
+      // Expected totals remain unchanged for now
       await expect.soft(checkoutPage.itemTotal).toHaveText(
         "Item total: $7.99"
       );
@@ -78,14 +70,12 @@ test.describe("Checkout", () => {
         "Total: $8.63"
       );
 
-      // Complete checkout
       await checkoutPage.finish();
 
       await expect(checkoutPage.completeHeader).toHaveText(
         "Thank you for your order!"
       );
 
-      // Return to inventory
       await checkoutPage.backHome();
 
       await expect(checkoutPage.page).toHaveURL(/inventory\.html/);

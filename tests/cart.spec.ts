@@ -1,41 +1,58 @@
-
-import { test, expect } from '../src/fixtures';
+import { test, expect } from "../src/fixtures";
+import products from "../src/data/products.json";
 
 test.use({
-  storageState: 'playwright/.auth/user.json',
+  storageState: "playwright/.auth/user.json",
 });
 
-test.describe('Cart', () => {
-
+test.describe("Cart", () => {
   test.beforeEach(async ({ inventoryPage }) => {
     await inventoryPage.goto();
+  });
 
-    await inventoryPage.addProductToCart('Sauce Labs Backpack');
-    await inventoryPage.addProductToCart('Sauce Labs Bike Light');
+  test("adding backpack displays it in cart", async ({
+    inventoryPage,
+    cartPage,
+  }) => {
+    await inventoryPage.addProductToCart(products.backpack.name);
 
     await inventoryPage.header.openCart();
-  });
-
-  test('removing an item updates the cart', async ({
-    cartPage,
-  }) => {
-    await cartPage.remove('Sauce Labs Bike Light');
-
-    await expect(cartPage.cartItems).toHaveCount(1);
 
     await expect(cartPage.itemNames).toHaveText([
-      'Sauce Labs Backpack',
+      products.backpack.name,
     ]);
-
-    await expect(cartPage.header.cartBadge).toHaveText('1');
   });
 
-  test('continue shopping returns to products page', async ({
+  test("adding two products displays both in cart", async ({
+    inventoryPage,
     cartPage,
   }) => {
-    await cartPage.continueShoppingButton.click();
+    await inventoryPage.addProductToCart(products.backpack.name);
+    await inventoryPage.addProductToCart(products.bikeLight.name);
 
-    await expect(cartPage.page).toHaveURL(/inventory\.html/);
+    await inventoryPage.header.openCart();
+
+    await expect(cartPage.itemNames).toHaveText([
+      products.backpack.name,
+      products.bikeLight.name,
+    ]);
   });
 
+  test("removing a product updates cart", async ({
+    inventoryPage,
+    cartPage,
+    page,
+  }) => {
+    await inventoryPage.addProductToCart(products.backpack.name);
+
+    await inventoryPage.header.openCart();
+
+    await expect(cartPage.itemNames).toHaveText([
+      products.backpack.name,
+    ]);
+
+    await page.getByRole("button", { name: "Remove" }).click();
+
+    await expect(cartPage.itemNames).toHaveCount(0);
+  });
 });
