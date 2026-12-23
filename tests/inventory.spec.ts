@@ -1,11 +1,14 @@
 import { test, expect } from '../src/fixtures';
 
+
 test.use({
   storageState: 'playwright/.auth/user.json',
 });
 
+
 test.describe('Inventory', () => {
 
+    
   test.beforeEach(async ({ inventoryPage }) => {
     await inventoryPage.goto();
   });

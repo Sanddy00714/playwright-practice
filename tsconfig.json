@@ -12,6 +12,8 @@
   "include": [
     "src/**/*.ts",
     "tests/**/*.ts",
+    "learning/**/*.ts",
+
     "playwright.config.ts"
   ]
 }

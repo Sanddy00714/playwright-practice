@@ -1,3 +1,4 @@
+
 import type { Page, Locator } from '@playwright/test';
 import { Header } from '../components/header';
 
@@ -17,19 +18,29 @@ export class InventoryPage {
     this.sortDropdown = page.getByTestId('product-sort-container');
   }
 
+  // Navigate to inventory page
   async goto() {
     await this.page.goto('/inventory.html');
   }
 
+  // Sort products
   async sortProducts(option: string) {
     await this.sortDropdown.selectOption(option);
   }
 
-  async addProductToCart(productName: string) {
-    const product = this.inventoryItems.filter({
+  // Reusable product locator
+  productCard(productName: string): Locator {
+    return this.inventoryItems.filter({
       hasText: productName,
     });
+  }
 
-    await product.getByRole('button', { name: 'Add to cart' }).click();
+  // Add a product to cart
+  async addProductToCart(productName: string) {
+    const product = this.productCard(productName);
+
+    await product.getByRole('button', {
+      name: 'Add to cart',
+    }).click();
   }
 }
