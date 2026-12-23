@@ -81,8 +81,7 @@ test("4. File Upload", async ({ page }) => {
   await page.goto("/upload");
 
   // Using ID because the file input has no accessible label.
-  await page.locator("#file-upload").setInputFiles("tests/fixtures/sample.txt");
-
+await page.locator("#file-upload").setInputFiles("learning/tests/fixtures/sample.txt");
   await page.getByRole("button", { name: "Upload" }).click();
 
   await expect(

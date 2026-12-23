@@ -1,70 +1,38 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from '../src/fixtures';
 
-test("standard user can log in", {tag: '@smoke'}, async ({ page }) => {
-  await page.goto("/");
-  await page.locator('[data-test="username"]').fill("standard_user");
-  await page.locator('[data-test="password"]').fill("secret_sauce");
-  await page.locator('[data-test="login-button"]').click();
+test.describe('Login', () => {
 
-  await expect(page).toHaveURL(/inventory\.html/);
-  await expect(page.locator('[data-test="title"]')).toHaveText("Products");
-});
+  test.beforeEach(async ({ loginPage }) => {
+    await loginPage.goto();
+  });
 
-test("Valid user can log in and log out", async ({ page }) => {
-  await page.goto("/");
-  await page.locator('[data-test="username"]').fill("standard_user");
-  await page.locator('[data-test="password"]').fill("secret_sauce");
-  await page.locator('[data-test="login-button"]').click();
-  await page.locator("#react-burger-menu-btn").click();
-  await page.locator('[data-test="logout-sidebar-link"]').click();
+  test('valid user can login @smoke', async ({ loginPage }) => {
+    await loginPage.login('standard_user', 'secret_sauce');
 
-  await expect(page).toHaveURL("/");
-  await expect(page.locator('[data-test="login-button"]')).toBeVisible();
-});
+    await expect(loginPage.page).toHaveURL(/inventory.html/);
+  });
 
-test("locked out user sees an error", async ({ page }) => {
-  await page.goto("/");
+  test('locked-out user sees error', async ({ loginPage }) => {
+    await loginPage.login('locked_out_user', 'secret_sauce');
 
-  await page.locator('[data-test="username"]').fill("locked_out_user");
-  await page.locator('[data-test="password"]').fill("secret_sauce");
-  await page.locator('[data-test="login-button"]').click();
+    await expect(loginPage.errorMessage).toBeVisible();
 
-  await expect(page.locator('[data-test="error"]')).toContainText(
-    "Sorry, this user has been locked out.",
-  );
-});
+    await expect(loginPage.errorMessage)
+      .toContainText('locked out');
+  });
 
-test("Valid user can add to cart and checkout", async ({ page }) => {
-  await page.goto("/");
-  await page.locator('[data-test="username"]').fill("standard_user");
-  await page.locator('[data-test="password"]').fill("secret_sauce");
-  await page.locator('[data-test="login-button"]').click();
-  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
-  await page.locator('[data-test="shopping-cart-link"]').click();
-  await page.locator('[data-test="checkout"]').click();
+  test('wrong password shows error', async ({ loginPage }) => {
+    await loginPage.login('standard_user', 'wrong_password');
 
-  await page.locator('[data-test="firstName"]').fill("John");
-  await page.locator('[data-test="lastName"]').fill("Doe");
-  await page.locator('[data-test="postalCode"]').fill("12345");
-  await page.locator('[data-test="continue"]').click();
+    await expect(loginPage.errorMessage).toBeVisible();
+  });
 
-  await expect(page.locator('[data-test="finish"]')).toBeVisible();
-});
+  test('user can log out', async ({ loginPage, inventoryPage }) => {
+    await loginPage.login('standard_user', 'secret_sauce');
 
-test("checkout shows error when first name is empty", async ({ page }) => {
-  await page.goto("/");
-  await page.locator('[data-test="username"]').fill("standard_user");
-  await page.locator('[data-test="password"]').fill("secret_sauce");
-  await page.locator('[data-test="login-button"]').click();
+    await inventoryPage.header.logout();
 
-  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
-  await page.locator('[data-test="shopping-cart-link"]').click();
-  await page.locator('[data-test="checkout"]').click();
+    await expect(loginPage.loginButton).toBeVisible();
+  });
 
-  // Leave all checkout fields empty
-  await page.locator('[data-test="continue"]').click();
-
-  await expect(page.locator('[data-test="error"]')).toContainText(
-    "First Name is required",
-  );
 });

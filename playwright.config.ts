@@ -63,6 +63,13 @@ export default defineConfig({
 
     { name: "setup", testMatch: /.*\.setup\.ts/ },
 
+    {
+      name: "learning",
+      testDir: "./learning/tests",
+      use: { ...devices["Desktop Chrome"] },
+      dependencies: ["setup"],
+    },
+    
 
     /* Test against mobile viewports. */
     // {

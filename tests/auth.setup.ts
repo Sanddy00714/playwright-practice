@@ -1,13 +1,16 @@
 import { test as setup, expect } from '@playwright/test';
+import { LoginPage } from '../src/pages/login-page';
 
-const authFile = 'playwright/.auth/user.json';
+setup('authenticate', async ({ page }) => {
+  const loginPage = new LoginPage(page);
 
-setup("log in once and save the session", async ({ page }) => {
-  await page.goto("/");
-  await page.getByPlaceholder("Username").fill("standard_user");
-  await page.getByPlaceholder("Password").fill("secret_sauce");
-  await page.getByRole('button', { name: 'Login' }).click();
+  await loginPage.goto();
 
-  await expect(page.getByTestId('title')).toHaveText('Products'); // prove login worked BEFORE saving
-  await page.context().storageState({ path: authFile });           // save the session
+  await loginPage.login('standard_user', 'secret_sauce');
+
+  await expect(page).toHaveURL(/inventory.html/);
+
+  await page.context().storageState({
+    path: 'playwright/.auth/user.json',
+  });
 });
