@@ -1,55 +1,62 @@
-
 import type { Page, Locator } from '@playwright/test';
+import { Header } from '../components/header';
 
 export class CheckoutPage {
   readonly page: Page;
+  readonly header: Header;
 
-  readonly firstName: Locator;
-  readonly lastName: Locator;
-  readonly postalCode: Locator;
+  readonly firstNameInput: Locator;
+  readonly lastNameInput: Locator;
+  readonly postalCodeInput: Locator;
 
   readonly continueButton: Locator;
+  readonly cancelButton: Locator;
   readonly finishButton: Locator;
-  readonly backHomeButton: Locator;
-
-  readonly error: Locator;
+  readonly errorMessage: Locator;
 
   readonly itemTotal: Locator;
   readonly tax: Locator;
-  readonly total: Locator;
+  readonly grandTotal: Locator;
 
   readonly completeHeader: Locator;
+  readonly backHomeButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
+    this.header = new Header(page);
 
-    this.firstName = page.getByPlaceholder('First Name');
-    this.lastName = page.getByPlaceholder('Last Name');
-    this.postalCode = page.getByPlaceholder('Zip/Postal Code');
+    this.firstNameInput = page.getByTestId('firstName');
+    this.lastNameInput = page.getByTestId('lastName');
+    this.postalCodeInput = page.getByTestId('postalCode');
 
-    this.continueButton = page.getByRole('button', {
-      name: 'Continue',
-    });
-    this.finishButton = page.getByRole('button', {
-      name: 'Finish',
-    });
-    this.backHomeButton = page.getByRole('button', {
-      name: 'Back Home',
-    });
-
-    this.error = page.getByTestId('error');
+    this.continueButton = page.getByTestId('continue');
+    this.cancelButton = page.getByTestId('cancel');
+    this.finishButton = page.getByTestId('finish');
+    this.errorMessage = page.getByTestId('error');
 
     this.itemTotal = page.getByTestId('subtotal-label');
     this.tax = page.getByTestId('tax-label');
-    this.total = page.getByTestId('total-label');
+    this.grandTotal = page.getByTestId('total-label');
 
     this.completeHeader = page.getByTestId('complete-header');
+    this.backHomeButton = page.getByTestId('back-to-products');
   }
 
-  async fillInfo(first: string, last: string, zip: string) {
-    await this.firstName.fill(first);
-    await this.lastName.fill(last);
-    await this.postalCode.fill(zip);
+  async fillInfo(firstName: string, lastName: string, postalCode: string) {
+    await this.firstNameInput.fill(firstName);
+    await this.lastNameInput.fill(lastName);
+    await this.postalCodeInput.fill(postalCode);
+  }
+
+  async continue() {
     await this.continueButton.click();
+  }
+
+  async finish() {
+    await this.finishButton.click();
+  }
+
+  async backHome() {
+    await this.backHomeButton.click();
   }
 }
