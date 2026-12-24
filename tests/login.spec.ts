@@ -1,7 +1,10 @@
+
 import { test, expect } from "../src/fixtures";
 import users from "../src/data/users.json";
+import loginCases from "../src/data/login-cases.json";
 
 test.describe("Login", () => {
+
   test.beforeEach(async ({ loginPage }) => {
     await loginPage.goto();
   });
@@ -15,25 +18,23 @@ test.describe("Login", () => {
     await expect(loginPage.page).toHaveURL(/inventory\.html/);
   });
 
-  test("locked-out user sees error", async ({ loginPage }) => {
-    await loginPage.login(
-      users.lockedOut.username,
-      users.lockedOut.password
-    );
+  // Data-driven negative login tests
+  for (const loginCase of loginCases) {
 
-    await expect(loginPage.errorMessage).toBeVisible();
-    await expect(loginPage.errorMessage).toContainText("locked out");
-  });
+    test(`login fails: ${loginCase.case}`, async ({ loginPage }) => {
 
-  test("wrong password shows error", async ({ loginPage }) => {
-    await loginPage.login(
-      users.wrongPassword.username,
-      users.wrongPassword.password
-    );
+      await loginPage.login(
+        loginCase.username,
+        loginCase.password
+      );
 
-    await expect(loginPage.errorMessage).toBeVisible();
-    await expect(loginPage.errorMessage).toContainText("do not match");
-  });
+      await expect(loginPage.errorMessage).toBeVisible();
+
+      await expect(loginPage.errorMessage)
+        .toContainText(loginCase.error);
+
+    });
+  }
 
   test("user can log out", async ({ loginPage, inventoryPage }) => {
     await loginPage.login(
@@ -45,4 +46,5 @@ test.describe("Login", () => {
 
     await expect(loginPage.loginButton).toBeVisible();
   });
+
 });
