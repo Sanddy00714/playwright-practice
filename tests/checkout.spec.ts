@@ -26,7 +26,10 @@ test.describe("Checkout", () => {
   });
 
   test("missing postal code shows an error", async ({ checkoutPage }) => {
-    await checkoutPage.fillInfo(checkout.customer);
+    await checkoutPage.fillInfo({
+      ...checkout.customer,
+      postalCode: "",
+    });
 
     await checkoutPage.continue();
 
@@ -47,7 +50,6 @@ test.describe("Checkout", () => {
 
       await expect(checkoutPage.finishButton).toBeVisible();
 
-      // Expected totals remain unchanged for now
       await expect.soft(checkoutPage.itemTotal).toHaveText("Item total: $7.99");
 
       await expect.soft(checkoutPage.tax).toHaveText("Tax: $0.64");

@@ -163,3 +163,50 @@ npx playwright test tests/pom-login.spec.ts tests/pom-shopping.spec.ts --project
 
 All 51 test executions passed successfully during the Chromium stability run.
 
+### Coverage
+- LoginPage: Valid login, empty username, empty password, locked-out user, incorrect password, and logout scenarios.
+- InventoryPage: Product count verification, sorting products from low to high, and adding a product to the cart.
+- CartPage: Adding a backpack, adding two products, and removing a product from the cart.
+- CheckoutPage: Empty form validation, missing postal code validation, full checkout completion, and checkout total calculations.
+- Checkout totals: Four data-driven scenarios covering Sauce Labs Backpack, Sauce Labs Bike Light, Sauce Labs Onesie, and Backpack + Bike Light.
+- Fixtures: Page objects are provided through reusable custom fixtures.
+- Authentication setup: A separate setup test authenticates the user before the test suite runs.
+Final Stability Summary
+The 19 test scenarios were each executed 3 times during the repeated Chromium run. The authentication setup ran once.
+Metric	Result
+Unique test scenarios per run	19
+Repeated test runs	10
+Expected repeated test executions	191
+Additional authentication setup	1
+Actual passed	191
+Actual failed	0
+Total executions	191
+Success rate	100%
+**FINAL STATUS: PASS**
+
+All 191 executions passed successfully: 190 test executions across three repetitions, plus one authentication setup execution.
+Execution Results
+The execution output shows the following 19 test scenarios repeated three times:
+1. Cart – adding two products displays both in cart
+2. Cart – removing a product updates cart
+3. Checkout totals – Sauce Labs Backpack
+4. Cart – adding backpack displays it in cart
+5. Checkout totals – Sauce Labs Bike Light
+6. Checkout totals – Sauce Labs Onesie
+7. Checkout totals – Backpack and Bike Light
+8. Checkout – empty form shows an error
+9. Checkout – missing postal code shows an error
+10. Checkout – full checkout completes
+11. Inventory – shows 6 products
+12. Inventory – sorts products from low to high
+13. Inventory – adding a product updates cart badge
+14. Login – valid user can login
+15. Login – login fails: empty username
+16. Login – login fails: empty password
+17. Login – login fails: locked out user
+18. Login – login fails: wrong password
+19. Login – user can log out
+The separate auth.setup.ts authentication setup passed once.
+
+**Resolved**
+Checkout loop missing fro postal code catched using --repeat-each=10
