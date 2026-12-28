@@ -18,17 +18,17 @@ test.describe("Cart", () => {
 
     await inventoryPage.header.openCart();
 
-    await expect(cartPage.itemNames).toHaveText([
-      products.backpack.name,
-    ]);
+    await expect(cartPage.itemNames).toHaveText([products.backpack.name]);
   });
 
   test("adding two products displays both in cart", async ({
     inventoryPage,
     cartPage,
   }) => {
-    await inventoryPage.addProductToCart(products.backpack.name);
-    await inventoryPage.addProductToCart(products.bikeLight.name);
+    await inventoryPage.addProductsToCart([
+      products.backpack.name,
+      products.bikeLight.name,
+    ]);
 
     await inventoryPage.header.openCart();
 
@@ -47,9 +47,7 @@ test.describe("Cart", () => {
 
     await inventoryPage.header.openCart();
 
-    await expect(cartPage.itemNames).toHaveText([
-      products.backpack.name,
-    ]);
+    await expect(cartPage.itemNames).toHaveText([products.backpack.name]);
 
     await page.getByRole("button", { name: "Remove" }).click();
 

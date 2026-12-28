@@ -24,7 +24,6 @@ for (const product of Object.values(products)) {
 
     await checkoutPage.fillInfo(checkout.customer);
 
-
     await checkoutPage.continue();
 
     const subtotal = product.price;
@@ -51,8 +50,10 @@ test("checkout totals: Backpack and Bike Light", async ({
 }) => {
   await inventoryPage.goto();
 
-  await inventoryPage.addProductToCart(products.backpack.name);
-  await inventoryPage.addProductToCart(products.bikeLight.name);
+  await inventoryPage.addProductsToCart([
+    products.backpack.name,
+    products.bikeLight.name,
+  ]);
 
   await inventoryPage.header.openCart();
 
