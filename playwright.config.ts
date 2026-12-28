@@ -47,18 +47,21 @@ export default defineConfig({
       name: "chromium",
       use: { ...devices["Desktop Chrome"] },
       dependencies: ["setup"],
+      testIgnore: "**/api/**",
     },
 
     {
       name: "firefox",
       use: { ...devices["Desktop Firefox"] },
       dependencies: ["setup"],
+      testIgnore: "**/api/**",
     },
 
     {
       name: "webkit",
       use: { ...devices["Desktop Safari"] },
       dependencies: ["setup"],
+      testIgnore: "**/api/**",
     },
 
     { name: "setup", testMatch: /.*\.setup\.ts/ },
@@ -69,7 +72,12 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"] },
       dependencies: ["setup"],
     },
-    
+
+    {
+      name: "api",
+      testDir: "./tests/api",
+      use: { baseURL: "https://jsonplaceholder.typicode.com" },
+    },
 
     /* Test against mobile viewports. */
     // {
