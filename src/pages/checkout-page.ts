@@ -1,5 +1,11 @@
-import type { Page, Locator } from '@playwright/test';
-import { Header } from '../components/header';
+import type { Page, Locator } from "@playwright/test";
+import { Header } from "../components/header";
+
+export interface Customer {
+  firstName: string;
+  lastName: string;
+  postalCode: string;
+}
 
 export class CheckoutPage {
   readonly page: Page;
@@ -25,27 +31,27 @@ export class CheckoutPage {
     this.page = page;
     this.header = new Header(page);
 
-    this.firstNameInput = page.getByTestId('firstName');
-    this.lastNameInput = page.getByTestId('lastName');
-    this.postalCodeInput = page.getByTestId('postalCode');
+    this.firstNameInput = page.getByTestId("firstName");
+    this.lastNameInput = page.getByTestId("lastName");
+    this.postalCodeInput = page.getByTestId("postalCode");
 
-    this.continueButton = page.getByTestId('continue');
-    this.cancelButton = page.getByTestId('cancel');
-    this.finishButton = page.getByTestId('finish');
-    this.errorMessage = page.getByTestId('error');
+    this.continueButton = page.getByTestId("continue");
+    this.cancelButton = page.getByTestId("cancel");
+    this.finishButton = page.getByTestId("finish");
+    this.errorMessage = page.getByTestId("error");
 
-    this.itemTotal = page.getByTestId('subtotal-label');
-    this.tax = page.getByTestId('tax-label');
-    this.grandTotal = page.getByTestId('total-label');
+    this.itemTotal = page.getByTestId("subtotal-label");
+    this.tax = page.getByTestId("tax-label");
+    this.grandTotal = page.getByTestId("total-label");
 
-    this.completeHeader = page.getByTestId('complete-header');
-    this.backHomeButton = page.getByTestId('back-to-products');
+    this.completeHeader = page.getByTestId("complete-header");
+    this.backHomeButton = page.getByTestId("back-to-products");
   }
 
-  async fillInfo(firstName: string, lastName: string, postalCode: string) {
-    await this.firstNameInput.fill(firstName);
-    await this.lastNameInput.fill(lastName);
-    await this.postalCodeInput.fill(postalCode);
+  async fillInfo(customer: Customer) {
+    await this.firstNameInput.fill(customer.firstName);
+    await this.lastNameInput.fill(customer.lastName);
+    await this.postalCodeInput.fill(customer.postalCode);
   }
 
   async continue() {

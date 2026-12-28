@@ -18,7 +18,7 @@ test.describe("Inventory", () => {
     await inventoryPage.sortProducts("lohi");
 
     await expect(inventoryPage.itemNames.first()).toHaveText(
-      products.onesie.name
+      products.onesie.name,
     );
   });
 
@@ -26,9 +26,9 @@ test.describe("Inventory", () => {
     "adding a product updates cart badge",
     { tag: "@smoke" },
     async ({ inventoryPage }) => {
-      await inventoryPage.addProductToCart(products.backpack.name);
+      await inventoryPage.addProductsToCart([products.backpack.name]);
 
       await expect(inventoryPage.header.cartBadge).toHaveText("1");
-    }
+    },
   );
 });

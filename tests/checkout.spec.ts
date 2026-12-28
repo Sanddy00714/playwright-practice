@@ -21,21 +21,17 @@ test.describe("Checkout", () => {
     await checkoutPage.continue();
 
     await expect(checkoutPage.errorMessage).toContainText(
-      checkout.errors.firstNameRequired
+      checkout.errors.firstNameRequired,
     );
   });
 
   test("missing postal code shows an error", async ({ checkoutPage }) => {
-    await checkoutPage.fillInfo(
-      checkout.customer.firstName,
-      checkout.customer.lastName,
-      ""
-    );
+    await checkoutPage.fillInfo(checkout.customer);
 
     await checkoutPage.continue();
 
     await expect(checkoutPage.errorMessage).toContainText(
-      checkout.errors.postalCodeRequired
+      checkout.errors.postalCodeRequired,
     );
   });
 
@@ -43,37 +39,25 @@ test.describe("Checkout", () => {
     "full checkout completes",
     { tag: "@smoke" },
     async ({ checkoutPage }) => {
-      await checkoutPage.fillInfo(
-        checkout.customer.firstName,
-        checkout.customer.lastName,
-        checkout.customer.postalCode
-      );
+      await checkoutPage.fillInfo(checkout.customer);
 
       await checkoutPage.continue();
 
-      await expect(checkoutPage.page).toHaveURL(
-        /checkout-step-two\.html/
-      );
+      await expect(checkoutPage.page).toHaveURL(/checkout-step-two\.html/);
 
       await expect(checkoutPage.finishButton).toBeVisible();
 
       // Expected totals remain unchanged for now
-      await expect.soft(checkoutPage.itemTotal).toHaveText(
-        "Item total: $7.99"
-      );
+      await expect.soft(checkoutPage.itemTotal).toHaveText("Item total: $7.99");
 
-      await expect.soft(checkoutPage.tax).toHaveText(
-        "Tax: $0.64"
-      );
+      await expect.soft(checkoutPage.tax).toHaveText("Tax: $0.64");
 
-      await expect.soft(checkoutPage.grandTotal).toHaveText(
-        "Total: $8.63"
-      );
+      await expect.soft(checkoutPage.grandTotal).toHaveText("Total: $8.63");
 
       await checkoutPage.finish();
 
       await expect(checkoutPage.completeHeader).toHaveText(
-        "Thank you for your order!"
+        "Thank you for your order!",
       );
 
       await checkoutPage.backHome();
@@ -81,6 +65,6 @@ test.describe("Checkout", () => {
       await expect(checkoutPage.page).toHaveURL(/inventory\.html/);
 
       await expect(checkoutPage.header.cartBadge).toHaveCount(0);
-    }
+    },
   );
 });

@@ -22,11 +22,8 @@ for (const product of Object.values(products)) {
 
     await cartPage.checkoutButton.click();
 
-    await checkoutPage.fillInfo(
-      checkout.customer.firstName,
-      checkout.customer.lastName,
-      checkout.customer.postalCode,
-    );
+    await checkoutPage.fillInfo(checkout.customer);
+
 
     await checkoutPage.continue();
 
@@ -60,11 +57,8 @@ test("checkout totals: Backpack and Bike Light", async ({
   await inventoryPage.header.openCart();
 
   await cartPage.checkoutButton.click();
-  await checkoutPage.fillInfo(
-    checkout.customer.firstName,
-    checkout.customer.lastName,
-    checkout.customer.postalCode,
-  );
+  await checkoutPage.fillInfo(checkout.customer);
+
   await checkoutPage.continue();
 
   // Calculate combined subtotal, tax and total
