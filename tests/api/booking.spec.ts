@@ -1,5 +1,4 @@
 import { test, expect, type APIRequestContext } from "@playwright/test";
-import { functions } from "cypress/types/lodash";
 
 test.use({
   baseURL: "https://restful-booker.herokuapp.com",
@@ -55,7 +54,7 @@ test.describe("Booking API Tests", () => {
     expect(body.booking).toMatchObject(newBooking);
   });
 
-  // 3. Read booking
+  // Read booking
   test("should retrieve an existing booking", async ({ request }) => {
     const bookingId = await createBooking(request);
 
@@ -68,7 +67,7 @@ test.describe("Booking API Tests", () => {
     expect(body).toEqual(newBooking);
   });
 
-  // 4. Full update using PUT
+  // Full update using PUT
   test("should update a booking using PUT", async ({ request }) => {
     const bookingId = await createBooking(request);
     const token = await getToken(request);
@@ -94,7 +93,7 @@ test.describe("Booking API Tests", () => {
     expect(body).toEqual(updatedBooking);
   });
 
-  // 5. Partial update using PATCH
+  // Partial update using PATCH
   test("should partially update a booking using PATCH", async ({ request }) => {
     const bookingId = await createBooking(request);
     const token = await getToken(request);
@@ -117,7 +116,7 @@ test.describe("Booking API Tests", () => {
     expect(body.firstname).toBe(newBooking.firstname);
   });
 
-  // 6. Delete booking
+  // Delete booking
   test("should delete an existing booking", async ({ request }) => {
     const bookingId = await createBooking(request);
     const token = await getToken(request);
@@ -128,15 +127,14 @@ test.describe("Booking API Tests", () => {
       },
     });
 
-    expect([200, 201]).toContain(response.status());
+    // Restful Booker returns 201 on delete (non-standard)
+    expect(response.status()).toBe(201);
 
-    // Verify booking no longer exists
     const getResponse = await request.get(`/booking/${bookingId}`);
-
     expect(getResponse.status()).toBe(404);
   });
 
-  // 7. Security: Update without authentication
+  // Security: Update without authentication
   test("should reject PUT request without authentication token", async ({
     request,
   }) => {
@@ -152,5 +150,13 @@ test.describe("Booking API Tests", () => {
     });
 
     expect(response.status()).toBe(403);
+
+    // Verify unauthorized changes were not saved
+    const getResponse = await request.get(`/booking/${bookingId}`);
+    expect(getResponse.status()).toBe(200);
+
+    const body = await getResponse.json();
+
+    expect(body.firstname).toBe(newBooking.firstname);
   });
 });
