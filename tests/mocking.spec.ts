@@ -45,7 +45,6 @@ import { test, expect } from "@playwright/test";
 
         await page.goto("https://demo.playwright.dev/api-mocking");
 
-        // Replace with the actual error message you observed.
         await expect(page.getByText("LOADING...")).toBeVisible();
       });
     });

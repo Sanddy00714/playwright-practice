@@ -1,12 +1,15 @@
-
 import { test, expect } from "../../src/fixtures";
 import type { Booking } from "../../src/api/types";
 import bookingData from "../../src/data/booking.json";
 
 const newBooking: Booking = bookingData;
 
-test.describe("Booking API Tests", () => {
+// Configure Booking API base URL
+test.use({
+  baseURL: "https://restful-booker.herokuapp.com",
+});
 
+test.describe("Booking API Tests", () => {
   // Authentication
   test("should return a valid authentication token", async ({
     bookingClient,
@@ -32,9 +35,7 @@ test.describe("Booking API Tests", () => {
   });
 
   // Retrieve booking
-  test("should retrieve an existing booking", async ({
-    bookingClient,
-  }) => {
+  test("should retrieve an existing booking", async ({ bookingClient }) => {
     const bookingId = await bookingClient.createAndGetId(newBooking);
 
     const response = await bookingClient.get(bookingId);
@@ -47,9 +48,7 @@ test.describe("Booking API Tests", () => {
   });
 
   // Full update using PUT
-  test("should update a booking using PUT", async ({
-    bookingClient,
-  }) => {
+  test("should update a booking using PUT", async ({ bookingClient }) => {
     const bookingId = await bookingClient.createAndGetId(newBooking);
     const token = await bookingClient.getToken();
 
@@ -61,7 +60,7 @@ test.describe("Booking API Tests", () => {
     const response = await bookingClient.update(
       bookingId,
       updatedBooking,
-      token
+      token,
     );
 
     expect(response.status()).toBe(200);
@@ -83,7 +82,7 @@ test.describe("Booking API Tests", () => {
     const response = await bookingClient.patch(
       bookingId,
       { totalprice: 999 },
-      token
+      token,
     );
 
     expect(response.status()).toBe(200);
@@ -96,9 +95,7 @@ test.describe("Booking API Tests", () => {
   });
 
   // Delete booking
-  test("should delete an existing booking", async ({
-    bookingClient,
-  }) => {
+  test("should delete an existing booking", async ({ bookingClient }) => {
     const bookingId = await bookingClient.createAndGetId(newBooking);
     const token = await bookingClient.getToken();
 
@@ -122,10 +119,7 @@ test.describe("Booking API Tests", () => {
       firstname: "UnauthorizedUser",
     };
 
-    const response = await bookingClient.update(
-      bookingId,
-      updatedBooking
-    );
+    const response = await bookingClient.update(bookingId, updatedBooking);
 
     expect(response.status()).toBe(403);
 
