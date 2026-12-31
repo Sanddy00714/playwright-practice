@@ -4,13 +4,14 @@ import bookingData from "../../src/data/booking.json";
 
 const newBooking: Booking = bookingData;
 
-// Configure Booking API base URL
 test.use({
   baseURL: "https://restful-booker.herokuapp.com",
+  extraHTTPHeaders: {
+    Accept: "application/json",
+  },
 });
 
 test.describe("Booking API Tests", () => {
-  // Authentication
   test("should return a valid authentication token", async ({
     bookingClient,
   }) => {
@@ -20,7 +21,6 @@ test.describe("Booking API Tests", () => {
     expect(typeof token).toBe("string");
   });
 
-  // Create booking
   test("should create a new booking", async ({ bookingClient }) => {
     const response = await bookingClient.create(newBooking);
 
@@ -34,10 +34,8 @@ test.describe("Booking API Tests", () => {
     });
   });
 
-  // Retrieve booking
   test("should retrieve an existing booking", async ({ bookingClient }) => {
     const bookingId = await bookingClient.createAndGetId(newBooking);
-
     const response = await bookingClient.get(bookingId);
 
     expect(response.status()).toBe(200);
@@ -47,7 +45,6 @@ test.describe("Booking API Tests", () => {
     expect(body).toEqual(newBooking);
   });
 
-  // Full update using PUT
   test("should update a booking using PUT", async ({ bookingClient }) => {
     const bookingId = await bookingClient.createAndGetId(newBooking);
     const token = await bookingClient.getToken();
@@ -65,14 +62,12 @@ test.describe("Booking API Tests", () => {
 
     expect(response.status()).toBe(200);
 
-    // Verify the update was saved
     const getResponse = await bookingClient.get(bookingId);
     const body: Booking = await getResponse.json();
 
     expect(body).toEqual(updatedBooking);
   });
 
-  // Partial update using PATCH
   test("should partially update a booking using PATCH", async ({
     bookingClient,
   }) => {
@@ -94,13 +89,13 @@ test.describe("Booking API Tests", () => {
     expect(body.firstname).toBe(newBooking.firstname);
   });
 
-  // Delete booking
   test("should delete an existing booking", async ({ bookingClient }) => {
     const bookingId = await bookingClient.createAndGetId(newBooking);
     const token = await bookingClient.getToken();
 
     const response = await bookingClient.delete(bookingId, token);
 
+    // 201 on delete (non-standard)
     expect(response.status()).toBe(201);
 
     const getResponse = await bookingClient.get(bookingId);
@@ -108,7 +103,6 @@ test.describe("Booking API Tests", () => {
     expect(getResponse.status()).toBe(404);
   });
 
-  // Security: Update without authentication
   test("should reject PUT request without authentication token", async ({
     bookingClient,
   }) => {
@@ -123,7 +117,6 @@ test.describe("Booking API Tests", () => {
 
     expect(response.status()).toBe(403);
 
-    // Verify unauthorized changes were not saved
     const getResponse = await bookingClient.get(bookingId);
 
     expect(getResponse.status()).toBe(200);
