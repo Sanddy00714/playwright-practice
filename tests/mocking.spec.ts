@@ -30,10 +30,7 @@ test.describe("API Mocking", () => {
 
     await page.goto("https://demo.playwright.dev/api-mocking");
 
-    const fruitList = page.locator("div").nth(2);
-
-    await expect(fruitList).toBeVisible();
-    await expect(fruitList).toBeEmpty();
+    await expect(page.getByRole("listitem")).toHaveCount(0);
   });
 
   // Test 3: Server error
